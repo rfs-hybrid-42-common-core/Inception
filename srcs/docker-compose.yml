@@ -1,0 +1,45 @@
+name: inception
+
+services:
+  mariadb:
+    image: mariadb:inception
+    container_name: mariadb
+    build:
+      context: ./requirements/mariadb
+      dockerfile: Dockerfile
+    env_file:
+      - ./.env
+    expose:
+      - "3306"
+    networks:
+      - inception_network
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    restart: always
+    secrets:
+      - db_root_password
+      - db_password
+    healthcheck:
+      test: ["CMD-SHELL", 'mariadb-admin ping -h 127.0.0.1 -u "$$DB_USER" -p"$$(tr -d "\r\n" < /run/secrets/db_password)" --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  inception_network:
+    driver: bridge
+
+volumes:
+  mariadb-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/maaugust/data/mariadb
+
+secrets:
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  db_password:
+    file: ../secrets/db_password.txt
