@@ -19,6 +19,7 @@ RUN apk add --no-cache \
         php84-gd \
         php84-intl \
         php84-zip \
+	php84-pecl-redis \
         curl && \
     ln -sf /usr/bin/php84 /usr/bin/php && \
     sed -i 's/memory_limit = 128M/memory_limit = 256M/' /etc/php84/php.ini && \
