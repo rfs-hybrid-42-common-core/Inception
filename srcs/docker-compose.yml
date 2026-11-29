@@ -26,6 +26,29 @@ services:
       retries: 5
       start_period: 10s
 
+  wordpress:
+    image: wordpress:inception
+    container_name: wordpress
+    build:
+      context: ./requirements/wordpress
+      dockerfile: Dockerfile
+    env_file:
+      - ./.env
+    expose:
+      - "9000"
+    networks:
+      - inception_network
+    volumes:
+      - wordpress-data:/var/www/html
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: always
+    secrets:
+      - db_password
+      - wp_admin_password
+      - wp_user_password
+
 networks:
   inception_network:
     driver: bridge
@@ -37,9 +60,19 @@ volumes:
       type: none
       o: bind
       device: /home/maaugust/data/mariadb
+  wordpress-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/maaugust/data/wordpress
 
 secrets:
   db_root_password:
     file: ../secrets/db_root_password.txt
   db_password:
     file: ../secrets/db_password.txt
+  wp_admin_password:
+    file: ../secrets/wp_admin_password.txt
+  wp_user_password:
+    file: ../secrets/wp_user_password.txt
