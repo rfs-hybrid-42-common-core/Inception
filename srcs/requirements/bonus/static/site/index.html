@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-hud="overdrive">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>maaugust // Systems & Embedded Engineer</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>maaugust<span class="accent">//42porto</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#hub">stack_hub</a>
+        <a href="#projects">projects</a>
+        <a href="#experience">timeline</a>
+        <a href="#skills">skills</a>
+        <a href="#contact">contact</a>
+      </nav>
+      <button id="hud-toggle" class="hud-btn" type="button" aria-label="Toggle HUD glow mode">
+        <span class="hud-indicator"></span>
+        <span id="hud-label">ARC: ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero cyber-panel">
+      <div class="hero-copy">
+        <div class="terminal-line">
+          <span class="prompt">maaugust@42porto:~$</span>
+          <span id="typed-cmd" class="typed">whoami --systems --embedded</span>
+          <span class="cursor" aria-hidden="true">_</span>
+        </div>
+        <h1>MÁRCIO <span class="accent-glow">ALMEIDA</span></h1>
+        <p class="subtitle">Software Engineer · Automotive Embedded Systems & 42 Porto Systems Programming</p>
+        <p class="bio">
+          Electrical & Computer Engineer with <strong>5 years of automotive embedded systems experience</strong>
+          (Bosch, ZF, Continental) building high-reliability ANSI C, AUTOSAR, and ECU test architectures.
+          Currently pushing low-level C/C++, concurrency, graphics, and containerized Linux infrastructure at 42 Porto.
+        </p>
+        <div class="meta-strip">
+          <span>LOC: PORTO, PT</span>
+          <span>NODE: alpine:3.24.4</span>
+          <span>STACK: INCEPTION</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#hub" class="btn btn-primary">LAUNCH STACK HUB</a>
+          <a href="https://github.com/rfs-hybrid" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GITHUB // rfs-hybrid</a>
+          <a href="https://www.linkedin.com/in/marcioaugustoalmeida/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LINKEDIN</a>
+          <a href="https://github.com/rfs-hybrid/42-Common-Core" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">42 COMMON CORE</a>
+        </div>
+      </div>
+
+      <div class="hero-avatar-wrap">
+        <div class="avatar-frame">
+          <img
+            src="./avatar.png"
+            alt="maaugust electric cyberpunk avatar"
+            class="avatar-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          >
+          <div class="avatar-fallback" aria-hidden="true">
+            <span class="fallback-code">MA</span>
+            <span class="fallback-sub">42 PORTO // SYS</span>
+          </div>
+        </div>
+        <div class="avatar-telemetry">
+          <span>ID: maaugust</span>
+          <span class="status-ok">ONLINE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE INCEPTION STACK HUB -->
+    <section id="hub" class="section">
+      <div class="section-head">
+        <h2><span class="accent">01 //</span> LIVE INCEPTION STACK HUB</h2>
+        <span class="section-tag">TLS 1.2 / 1.3 · REVERSE PROXIED</span>
+      </div>
+
+      <div class="hub-grid">
+        <a href="/" class="cyber-card hub-card" data-probe="/">
+          <div class="card-top">
+            <span class="svc-name">WORDPRESS</span>
+            <span class="probe-badge">PROBING...</span>
+          </div>
+          <p class="card-desc">Primary CMS served via NGINX TLS → PHP-FPM 8.4 accelerated by authenticated Redis object cache.</p>
+          <span class="card-route">https://maaugust.42.fr/</span>
+        </a>
+
+        <a href="/wp-admin/" class="cyber-card hub-card" data-probe="/wp-admin/">
+          <div class="card-top">
+            <span class="svc-name">WP-ADMIN</span>
+            <span class="probe-badge">PROBING...</span>
+          </div>
+          <p class="card-desc">Administrative dashboard backed by MariaDB persistent bind volumes and dual-role user provisioning.</p>
+          <span class="card-route">https://maaugust.42.fr/wp-admin/</span>
+        </a>
+
+        <a href="/adminer/" class="cyber-card hub-card" data-probe="/adminer/">
+          <div class="card-top">
+            <span class="svc-name">ADMINER</span>
+            <span class="probe-badge">PROBING...</span>
+          </div>
+          <p class="card-desc">Lightweight PHP 8.4 database interface proxied cleanly to inspect and query the MariaDB instance.</p>
+          <span class="card-route">https://maaugust.42.fr/adminer/</span>
+        </a>
+
+        <a href="/dozzle/" class="cyber-card hub-card" data-probe="/dozzle/">
+          <div class="card-top">
+            <span class="svc-name">DOZZLE</span>
+            <span class="probe-badge">PROBING...</span>
+          </div>
+          <p class="card-desc">Real-time Docker log stream viewer mounted over a read-only host socket for live stack diagnostics.</p>
+          <span class="card-route">https://maaugust.42.fr/dozzle/</span>
+        </a>
+      </div>
+
+      <div class="internal-strip">
+        <span class="internal-label">INTERNAL MESH [inception_network]:</span>
+        <span class="chip">mariadb:3306 (healthy)</span>
+        <span class="chip">redis:6379 (auth + lru)</span>
+        <span class="chip">wordpress:9000 (php-fpm84)</span>
+        <span class="chip">static:8080 (nginx / no-php)</span>
+        <span class="chip">vsftpd:21 (ftp bonus)</span>
+      </div>
+    </section>
+
+    <!-- FEATURED SPOTLIGHT + 42 COMMON CORE -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2><span class="accent">02 //</span> FEATURED SYSTEMS PROJECTS</h2>
+        <span class="section-tag">C · POSIX · DOCKER</span>
+      </div>
+
+      <div class="spotlight-grid">
+        <article class="cyber-panel spotlight-card">
+          <div class="card-top">
+            <h3>miniRT</h3>
+            <span class="badge">3D RAYTRACING ENGINE</span>
+          </div>
+          <p class="card-desc">
+            High-performance multithreaded 3D rendering engine built from scratch in C and MiniLibX.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>100% CPU Saturation:</strong> Work-stealing POSIX thread pool + flat-array BVH processing millions of polygons.</li>
+            <li><strong>Custom Math Core:</strong> Hand-rolled linear algebra library and polynomial solvers for complex intersections.</li>
+            <li><strong>Optics & Geometry:</strong> Custom <code>.obj</code> parser, CSG, procedural textures, physical refractions, and soft shadows.</li>
+          </ul>
+          <div class="tech-row">
+            <span>C</span><span>MiniLibX</span><span>pthreads</span><span>BVH</span><span>CSG</span>
+          </div>
+          <a href="https://github.com/rfs-hybrid-42-common-core/miniRT" target="_blank" rel="noopener noreferrer" class="repo-link">INSPECT REPOSITORY →</a>
+        </article>
+
+        <article class="cyber-panel spotlight-card">
+          <div class="card-top">
+            <h3>minishell</h3>
+            <span class="badge">UNIX COMMAND INTERPRETER</span>
+          </div>
+          <p class="card-desc">
+            Custom POSIX-compliant UNIX shell engineered in C with AST parsing and full IPC orchestration.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Lexical & AST Engine:</strong> Parses complex command lines, logical operators (<code>&&</code>, <code>||</code>), and nested parentheses.</li>
+            <li><strong>Dynamic Expansion:</strong> Handles environment variables, exit status, and wildcard pattern matching.</li>
+            <li><strong>Process Control:</strong> Multi-stage pipelines via <code>fork</code>, <code>pipe</code>, I/O redirections, and custom signal handlers.</li>
+          </ul>
+          <div class="tech-row">
+            <span>C</span><span>POSIX</span><span>AST</span><span>IPC</span><span>Signals</span>
+          </div>
+          <a href="https://github.com/rfs-hybrid-42-common-core/minishell" target="_blank" rel="noopener noreferrer" class="repo-link">INSPECT REPOSITORY →</a>
+        </article>
+
+        <article class="cyber-panel spotlight-card">
+          <div class="card-top">
+            <h3>Inception</h3>
+            <span class="badge">ALPINE 3.24.4 INFRASTRUCTURE</span>
+          </div>
+          <p class="card-desc">
+            Multi-container microservice stack powering this very page, built from scratch on Alpine 3.24.4.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Hardened Architecture:</strong> Single TLS 1.2/1.3 NGINX entry point, private bridge network, Docker secrets, non-root PID 1s.</li>
+            <li><strong>Full Persistence & Caching:</strong> Automated WP-CLI bootstrap, MariaDB healthchecks, and authenticated Redis caching.</li>
+            <li><strong>Bonus Suite:</strong> Dedicated static NGINX hub, Adminer DB UI, FTP server, and Dozzle log streaming.</li>
+          </ul>
+          <div class="tech-row">
+            <span>Docker</span><span>Alpine 3.24.4</span><span>NGINX</span><span>MariaDB</span><span>Redis</span>
+          </div>
+          <a href="#hub" class="repo-link">VIEW LIVE SERVICES ↑</a>
+        </article>
+      </div>
+
+      <!-- FILTERABLE 42 COMMON CORE EXPLORER -->
+      <div class="explorer-head">
+        <h3>42 COMMON CORE ARCHIVE <span id="repo-count" class="count-pill">13 REPOS</span></h3>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" type="button">ALL</button>
+          <button class="filter-btn" data-filter="systems" type="button">SYSTEMS & IPC</button>
+          <button class="filter-btn" data-filter="graphics" type="button">GRAPHICS & ALGOS</button>
+          <button class="filter-btn" data-filter="infra" type="button">INFRA & NET</button>
+          <button class="filter-btn" data-filter="core" type="button">C / C++ CORE</button>
+        </div>
+      </div>
+
+      <div id="repo-grid" class="repo-grid">
+        <a class="cyber-card repo-card" data-cat="systems" href="https://github.com/rfs-hybrid-42-common-core/Philosophers" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>Philosophers</strong><span class="mini-tag">SYSTEMS</span></div>
+          <p>Dining Philosophers concurrency problem solved with POSIX threads, mutexes, processes, and semaphores.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="systems" href="https://github.com/rfs-hybrid-42-common-core/minishell" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>minishell</strong><span class="mini-tag">SYSTEMS</span></div>
+          <p>UNIX command-line shell with AST parser, pipes, redirections, wildcards, and signal handling.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="systems" href="https://github.com/rfs-hybrid-42-common-core/pipex" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>pipex</strong><span class="mini-tag">SYSTEMS</span></div>
+          <p>Shell pipe operator replication in C supporting multi-pipe chains and <code>here_doc</code> redirections.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="systems" href="https://github.com/rfs-hybrid-42-common-core/minitalk" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>minitalk</strong><span class="mini-tag">SYSTEMS</span></div>
+          <p>Client-server inter-process data transmission using only UNIX signals (<code>SIGUSR1</code> / <code>SIGUSR2</code>).</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="graphics" href="https://github.com/rfs-hybrid-42-common-core/miniRT" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>miniRT</strong><span class="mini-tag">GRAPHICS</span></div>
+          <p>Multithreaded raytracer with flat-array BVH, CSG, <code>.obj</code> loading, refractions, and soft shadows.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="graphics" href="https://github.com/rfs-hybrid-42-common-core/fract-ol" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>fract'ol</strong><span class="mini-tag">GRAPHICS</span></div>
+          <p>Real-time interactive Mandelbrot & Julia fractal explorer with smooth zooming and color shifts.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="graphics" href="https://github.com/rfs-hybrid-42-common-core/push_swap" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>push_swap</strong><span class="mini-tag">ALGOS</span></div>
+          <p>Complexity-optimized stack sorting algorithm using a restricted instruction set and custom checker.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="infra" href="https://github.com/rfs-hybrid-42-common-core/Born2beroot" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>Born2beroot</strong><span class="mini-tag">INFRA</span></div>
+          <p>Hardened Linux virtual machine administration featuring encrypted LVM, firewall rules, SSH, and monitoring.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="infra" href="https://github.com/rfs-hybrid-42-common-core/NetPractice" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>NetPractice</strong><span class="mini-tag">NETWORK</span></div>
+          <p>TCP/IP networking architecture covering CIDR subnetting, routing tables, gateways, and packet flow.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="core" href="https://github.com/rfs-hybrid-42-common-core/CPP_Modules" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>CPP Modules</strong><span class="mini-tag">C++</span></div>
+          <p>Object-oriented C++ progression covering Orthodox Canonical Form, polymorphism, templates, and STL.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="core" href="https://github.com/rfs-hybrid-42-common-core/libft/" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>Libft</strong><span class="mini-tag">C CORE</span></div>
+          <p>Custom foundational C standard library including memory, string, and linked-list primitives.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="core" href="https://github.com/rfs-hybrid-42-common-core/ft_printf" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>ft_printf</strong><span class="mini-tag">C CORE</span></div>
+          <p>Variadic formatted output engine replicating standard <code>printf</code> conversions and flags.</p>
+        </a>
+        <a class="cyber-card repo-card" data-cat="core" href="https://github.com/rfs-hybrid-42-common-core/get_next_line" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><strong>get_next_line</strong><span class="mini-tag">C CORE</span></div>
+          <p>Buffered file-descriptor line reader supporting arbitrary buffer sizes and multiple FDs.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section id="experience" class="section">
+      <div class="section-head">
+        <h2><span class="accent">03 //</span> ENGINEERING TIMELINE</h2>
+        <span class="section-tag">AUTOMOTIVE EMBEDDED & 42 PORTO</span>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item cyber-panel">
+          <div class="timeline-meta">
+            <span class="date">04/2025 – PRESENT</span>
+            <span class="loc">Porto, Portugal</span>
+          </div>
+          <h3>Systems Programming Specialization — <span class="accent">42 Porto</span></h3>
+          <p>Intensive peer-driven curriculum focused on system-level C/C++, concurrency, memory management, networking, and low-level architectural design.</p>
+        </article>
+
+        <article class="timeline-item cyber-panel">
+          <div class="timeline-meta">
+            <span class="date">07/2023 – 07/2024</span>
+            <span class="loc">Braga, Portugal</span>
+          </div>
+          <h3>Software Test Engineer — <span class="accent">Akkodis</span></h3>
+          <ul class="bullet-list">
+            <li>Expanded and finalized test engineering activities for the <strong>Bosch Steering Angle Sensor (SAS)</strong> automotive project.</li>
+            <li>Designed unit test specifications and C test scripts in <strong>Cantata IDE</strong> to ensure reliable client releases.</li>
+            <li>Managed versioning via SVN and drove Agile workflows using Jira and Kanban.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item cyber-panel">
+          <div class="timeline-meta">
+            <span class="date">10/2019 – 07/2023</span>
+            <span class="loc">Porto, Portugal</span>
+          </div>
+          <h3>Embedded Software Engineer — <span class="accent">ALTEN Portugal</span></h3>
+          <ul class="bullet-list">
+            <li>Structured Bosch automotive test workflows; built automated unit tests and debugged ECU software with <strong>Lauterbach</strong>.</li>
+            <li>Managed middleware updates and coordinated software releases for <strong>ZF clients (BMW, Audi, Porsche)</strong> using IBM Doors and Omnitracker.</li>
+            <li>Engineered core embedded ANSI C software for <strong>Continental</strong> (Wind River IDE, <strong>AUTOSAR</strong>, IBM Rhapsody), enforcing <strong>MISRA</strong> compliance via PCLint and unit testing in TESSY.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item cyber-panel">
+          <div class="timeline-meta">
+            <span class="date">02/2011 – 11/2017</span>
+            <span class="loc">Porto, Portugal</span>
+          </div>
+          <h3>BSc in Electrical and Computer Engineering — <span class="accent">ISEP</span></h3>
+          <p>Instituto Superior de Engenharia do Porto — Embedded systems engineering, microcontroller design, C development, and digital/analog system architecture.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <h2><span class="accent">04 //</span> TECHNICAL MATRIX</h2>
+        <span class="section-tag">CAPABILITIES</span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="cyber-card skill-card">
+          <h3>LANGUAGES & CORE</h3>
+          <div class="tech-row">
+            <span>C (ANSI / POSIX)</span><span>C++</span><span>Bash / POSIX sh</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+          </div>
+        </div>
+        <div class="cyber-card skill-card">
+          <h3>SYSTEMS & EMBEDDED</h3>
+          <div class="tech-row">
+            <span>Embedded Systems</span><span>AUTOSAR</span><span>MISRA C</span><span>Linux (Alpine / Debian)</span><span>POSIX Threads & IPC</span><span>Computer Graphics</span>
+          </div>
+        </div>
+        <div class="cyber-card skill-card">
+          <h3>INFRASTRUCTURE & DEVOPS</h3>
+          <div class="tech-row">
+            <span>Docker</span><span>Docker Compose</span><span>NGINX</span><span>MariaDB</span><span>Redis</span><span>TLS / OpenSSL</span><span>Git</span><span>SVN</span>
+          </div>
+        </div>
+        <div class="cyber-card skill-card">
+          <h3>VERIFICATION & TOOLING</h3>
+          <div class="tech-row">
+            <span>Cantata IDE</span><span>TESSY</span><span>Lauterbach</span><span>PCLint</span><span>Wind River IDE</span><span>IBM Rhapsody</span><span>IBM Doors</span><span>Jira / Agile</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="cyber-panel contact-box">
+        <div>
+          <h2><span class="accent">05 //</span> OPEN CHANNEL</h2>
+          <p class="card-desc">Available for embedded systems, low-level C/C++, and Linux infrastructure engineering discussions.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:maalmeida.5878@gmail.com" class="btn btn-primary">maalmeida.5878@gmail.com</a>
+          <a href="https://github.com/rfs-hybrid" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GITHUB</a>
+          <a href="https://www.linkedin.com/in/marcioaugustoalmeida/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LINKEDIN</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 MÁRCIO ALMEIDA // maaugust</span>
+      <span>SERVED BY ALPINE 3.24.4 NGINX · ZERO PHP</span>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
