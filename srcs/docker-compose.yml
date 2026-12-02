@@ -70,6 +70,7 @@ services:
       - wordpress
       - adminer
       - static
+      - dozzle
     restart: always
 
   redis:
@@ -137,6 +138,24 @@ services:
       - wordpress
     secrets:
       - ftp_password
+    restart: always
+
+  dozzle:
+    image: dozzle:inception
+    container_name: dozzle
+    build:
+      context: ./requirements/bonus/dozzle
+      dockerfile: Dockerfile
+    expose:
+      - "8080"
+    environment:
+      DOZZLE_BASE: /dozzle
+      DOZZLE_NO_ANALYTICS: "true"
+      DOZZLE_LEVEL: info
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - inception_network
     restart: always
 
 networks:

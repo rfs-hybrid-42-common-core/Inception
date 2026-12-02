@@ -39,7 +39,7 @@ fi
 if ! wp config has WP_REDIS_HOST --allow-root; then
     wp config set WP_REDIS_HOST "redis" --allow-root
     wp config set WP_REDIS_PORT 6379 --raw --allow-root
-    wp config set WP_REDIS_PASSWORD "$REDIS_PASSWORD" --allow-root
+    wp config set WP_REDIS_PASSWORD "$REDIS_PASSWORD" --allow-root --path=/var/www/html --quiet
     wp config set WP_CACHE true --raw --allow-root
 fi
 

@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const badge = card.querySelector(".probe-badge");
     const target = card.dataset.probe;
     try {
-      const res = await fetch(target, { method: "HEAD", redirect: "manual" });
+      const res = await fetch(target, { method: "GET", cache: "no-store" });
       const live =
         res.type === "opaqueredirect" ||
         (res.status >= 200 && res.status < 400) ||
