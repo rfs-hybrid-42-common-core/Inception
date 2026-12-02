@@ -26,6 +26,7 @@ clean:
 	$(COMPOSE) down --rmi all --remove-orphans
 
 fclean: clean
+	$(COMPOSE) down -v
 	docker system prune -af --volumes
 	doas rm -rf $(DATA_DIR)
 

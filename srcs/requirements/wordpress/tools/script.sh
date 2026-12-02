@@ -54,5 +54,7 @@ if [ ! -f "/var/www/html/wp-content/object-cache.php" ]; then
 fi
 
 chown -R nobody:nobody /var/www/html
+chmod -R g+w /var/www/html
+find /var/www/html -type d -exec chmod g+s {} +
 
 exec php-fpm84 -F
